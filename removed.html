@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nGlh1tiVwrJDR7HP8Gxs8yWxDs1Ebu/UTkW2KZX/t/M='; connect-src https://zzyzddsfmyijerzwulmb.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-xeo2vkwZQbulODxTw1pnqUrGkwSzwABbG9WobInAAjA='; connect-src https://zzyzddsfmyijerzwulmb.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hope Shield was removed</title>
@@ -44,13 +44,22 @@
       if (!m) return;
       // Forget the code right away (it works only once anyway).
       history.replaceState(null, '', location.pathname + location.search);
-      fetch('https://zzyzddsfmyijerzwulmb.supabase.co/functions/v1/family', {
-        method: 'POST',
-        mode: 'no-cors',
-        keepalive: true,
-        headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ action: 'removed', token: m[1] }),
-      }).catch(function () {});
+      // Sent 3 times (now, then after 2 and 6 seconds): in real-Chrome testing
+      // one send in four was lost (Dec 7). Our server accepts each code only
+      // once, so the extra sends never cause a second email.
+      var body = JSON.stringify({ action: 'removed', token: m[1] });
+      function send() {
+        fetch('https://zzyzddsfmyijerzwulmb.supabase.co/functions/v1/family', {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain' },
+          body: body,
+        }).catch(function () {});
+      }
+      send();
+      setTimeout(send, 2000);
+      setTimeout(send, 6000);
       document.getElementById('family-told').hidden = false;
     })();
   </script>
