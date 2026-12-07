@@ -2,11 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nGlh1tiVwrJDR7HP8Gxs8yWxDs1Ebu/UTkW2KZX/t/M='; connect-src https://zzyzddsfmyijerzwulmb.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hope Shield was removed</title>
   <!-- Opened by Chrome when Hope Shield is removed (REMOVED_PAGE_URL in
        extension/utils/features.ts). The address carries nothing about her.
-       Later (family alerts): this page also lets her family know. -->
+       Family alerts (Dec 6): with people she trusts, the address ends in
+       "#t=" + a secret one-time code (never sent to this website: the part
+       after "#" stays in the browser). The script below gives it to our
+       server, which emails "Hope Shield was removed" to the people she trusts. -->
   <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -28,8 +33,27 @@
       <p>Then call a family member you trust.</p>
     </div>
     <p>If you removed it yourself on purpose, that's OK. Your computer is no longer protected by Hope Shield.</p>
-    <p>You can add it back at any time. A family member can help.</p>
+    <p id="family-told" hidden>If you chose people you trust in Hope Shield, we're letting them know, so they can check on you.</p>
+    <p>A family member can help you add it back.</p>
   </main>
+  <!-- The Content-Security-Policy above allows ONLY this exact script (its sha256).
+       If you change one character of it, recompute the hash, or it won't run. -->
+  <script>
+    (function () {
+      var m = /^#t=([0-9a-f]{64})$/.exec(location.hash);
+      if (!m) return;
+      // Forget the code right away (it works only once anyway).
+      history.replaceState(null, '', location.pathname + location.search);
+      fetch('https://zzyzddsfmyijerzwulmb.supabase.co/functions/v1/family', {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ action: 'removed', token: m[1] }),
+      }).catch(function () {});
+      document.getElementById('family-told').hidden = false;
+    })();
+  </script>
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 Hope Shield.</span>
