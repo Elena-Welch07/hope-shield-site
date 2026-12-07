@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-xeo2vkwZQbulODxTw1pnqUrGkwSzwABbG9WobInAAjA='; connect-src https://zzyzddsfmyijerzwulmb.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-axCliF8F4FnWAUMUa6qSVoNgHpduCji2NzaOSNLVims='; connect-src https://zzyzddsfmyijerzwulmb.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hope Shield was removed</title>
@@ -44,8 +44,9 @@
       if (!m) return;
       // Forget the code right away (it works only once anyway).
       history.replaceState(null, '', location.pathname + location.search);
-      // Sent 3 times (now, then after 2 and 6 seconds): in real-Chrome testing
-      // one send in four was lost (Dec 7). Our server accepts each code only
+      // Sent 5 times (now, then after 2, 6, 15 and 30 seconds): in real-Chrome
+      // testing one send in four was lost, and once all early sends were lost
+      // while our server restarted (Dec 7). Our server accepts each code only
       // once, so the extra sends never cause a second email.
       var body = JSON.stringify({ action: 'removed', token: m[1] });
       function send() {
@@ -60,6 +61,8 @@
       send();
       setTimeout(send, 2000);
       setTimeout(send, 6000);
+      setTimeout(send, 15000);
+      setTimeout(send, 30000);
       document.getElementById('family-told').hidden = false;
     })();
   </script>
