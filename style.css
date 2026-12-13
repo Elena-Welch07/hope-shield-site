@@ -294,3 +294,5 @@ body.page .brand { border-right: 0; }
 }
 
 .split .photo img.tall { aspect-ratio: 4 / 5; object-position: center 30%; max-height: 640px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 14px; }
+.foot-brand img { width: 31px; height: 32px; flex: none; }
