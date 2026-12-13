@@ -146,6 +146,7 @@ section { padding: clamp(64px, 7vw, 96px) 0; }
 .split .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .split .text { padding-left: clamp(0px, 3vw, 48px); border-left: 1px solid var(--divider); }
 .split.flip .text { padding-left: 0; border-left: 0; padding-right: clamp(0px, 3vw, 48px); border-right: 1px solid var(--divider); }
+.split .photo img.family-photo { aspect-ratio: 840 / 532; object-position: center; }
 .muted-photo { filter: saturate(0.55) sepia(0.16) brightness(1.02); }
 .peace .split { grid-template-columns: 53fr 47fr; }
 .peace .photo { margin-left: calc(-1 * (100vw - min(92vw, var(--max-width))) / 2); }
@@ -172,7 +173,7 @@ section { padding: clamp(64px, 7vw, 96px) 0; }
 .steps li + li { border-left: 1px solid var(--gold-light); }
 .steps li::before { content: "0" counter(step); display: block; font-family: var(--font-heading); font-style: italic; font-size: 44px; color: var(--gold); line-height: 1; margin-bottom: 18px; }
 .steps h3 { font-size: clamp(26px, 2.3vw, 32px); letter-spacing: -0.02em; margin-bottom: 10px; }
-.steps p { color: var(--text-secondary); margin: 0; }
+.steps p { color: var(--text); margin: 0; font-size: 19px; line-height: 1.6; }
 
 /* ---------- Scams it looks for: a ruled list, no cards ---------- */
 .looks-for { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-top: 1px solid var(--border); }
