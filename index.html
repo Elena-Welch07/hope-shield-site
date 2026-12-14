@@ -24,24 +24,24 @@
         <span>Hope Shield</span>
       </a>
       <nav class="nav" aria-label="Main">
+        <a href="#families">For Families</a>
         <a href="#features">Features</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#families">For Families</a>
         <a href="#support">Support</a>
       </nav>
       <!--
         DOWNLOAD BUTTONS: there is no public Chrome Web Store listing yet, so every
         download button says "Coming soon to Chrome" and goes to #download.
         When the listing is live, change each element with class "js-download"
-        (3 places) to: <a class="btn ..." href="STORE URL">Download Now</a>
+        (header, hero, closing) to: <a class="btn ..." href="STORE URL">Download Now</a>
       -->
       <a class="btn btn-white btn-small header-cta js-download" href="#download">Coming soon to Chrome</a>
       <details class="mobile-menu">
         <summary><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
         <nav aria-label="Main (mobile)">
+          <a href="#families">For Families</a>
           <a href="#features">Features</a>
           <a href="#how-it-works">How It Works</a>
-          <a href="#families">For Families</a>
           <a href="#support">Support</a>
           <a href="#download">Download</a>
         </nav>
@@ -55,12 +55,13 @@
       <div class="wrap hero-grid">
         <div class="hero-text">
           <h1 id="hero-h">Protection for the people you love.</h1>
-          <p class="hero-lead">Help protect yourself and your family from online scams with intelligent detection, clear warnings and plain-language guidance.</p>
+          <p class="hero-lead">You can't always be there. Hope Shield helps your loved ones recognize online scams with clear warnings and guidance when they need it most.</p>
           <div class="hero-actions">
             <a class="btn btn-white btn-large js-download" href="#download">Coming soon to Chrome</a>
             <a class="hero-secondary" href="#install-help">Installing for a loved one? <span>Learn how</span></a>
           </div>
-          <p class="hero-meta">Free to use <span aria-hidden="true">•</span> For Google Chrome on desktop computers</p>
+          <p class="hero-meta">Free to use <span aria-hidden="true">·</span> Built for Google Chrome</p>
+          <p class="hero-soon"><span class="tag tag-dark">Coming soon</span> Email alerts for trusted family members when a loved one encounters a serious scam warning.</p>
         </div>
 
         <div class="hero-visual">
@@ -74,7 +75,23 @@
       </svg>
     </section>
 
-    <!-- 2 Benefits -->
+    <!-- 2 Family (moved up) -->
+    <section id="families" class="family" aria-labelledby="family-h">
+      <div class="wrap split split-52">
+        <div class="photo">
+          <img src="img/home/family-top-1200.webp" srcset="img/home/family-top-720.webp 720w, img/home/family-top-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" width="1200" height="801" alt="An adult daughter leans her head on her laughing mother while her father smiles at them on the sofa." decoding="async" />
+        </div>
+        <div class="text">
+          <p class="eyebrow">For families</p>
+          <h2 id="family-h">Their independence.<br />Your peace of mind.</h2>
+          <p class="lead">You can't be there for every email they open or every link they click. Hope Shield helps your loved ones recognize potential scams and understand what to do next.</p>
+          <h3 class="family-sub">Know when they may need you. <span class="tag">Coming soon</span></h3>
+          <p class="lead">Coming soon, with their permission, Hope Shield will send trusted family members an email when a serious scam warning appears, so you can check in when it matters most.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Benefits -->
     <section id="features" class="benefits" aria-labelledby="benefits-h">
       <div class="wrap">
         <h2 id="benefits-h" class="eyebrow center">Simple, powerful protection</h2>
@@ -96,40 +113,68 @@
           </li>
           <li>
             <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="10.5" r="4.5"/><circle cx="22.5" cy="12" r="3.5"/><path d="M3.5 26c0-5 3.8-8.5 8.5-8.5s8.5 3.5 8.5 8.5"/><path d="M20.5 18.3c.6-.2 1.3-.3 2-.3 3.6 0 6 2.8 6 6.5"/></svg>
-            <h3>Family connection <span class="tag">Coming soon</span></h3>
-            <p>Keep trusted people informed when it matters.</p>
+            <h3>Family email alerts <span class="tag">Coming soon</span></h3>
+            <p>An email to trusted family when a serious warning appears.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 3 Family -->
-    <section id="families" class="family" aria-labelledby="family-h">
-      <div class="wrap split split-52">
-        <div class="photo">
-          <picture>
-            <source srcset="img/home/family-early.webp" type="image/webp" />
-            <img src="img/home/family-early.webp" width="1280" height="453" alt="An adult daughter leans her head on her laughing mother while her father smiles at them on the sofa." loading="lazy" decoding="async" />
-          </picture>
-        </div>
+    <!-- 4 Family email alert example (not live yet: Coming soon) -->
+    <section id="family-alerts" class="alerts" aria-labelledby="alerts-h">
+      <div class="wrap split">
         <div class="text">
-          <p class="eyebrow">For families</p>
-          <h2 id="family-h">Their independence.<br />Your peace of mind.</h2>
-          <p class="lead">Help the people you love navigate the digital world with greater confidence, while respecting their independence.</p>
+          <p class="eyebrow">Family email alerts <span class="tag">Coming soon</span></p>
+          <h2 id="alerts-h">A warning for them. A chance to check in for you.</h2>
+          <ol class="alert-steps">
+            <li><span class="num" aria-hidden="true">1</span><p>Your loved one opens a suspicious website or email.</p></li>
+            <li><span class="num" aria-hidden="true">2</span><p>If Hope Shield detects a serious risk, it displays a warning and guidance.</p></li>
+            <li><span class="num" aria-hidden="true">3</span><p>Once family alerts launch, a trusted family member can receive an email, with the user's permission.</p></li>
+          </ol>
         </div>
+        <figure class="email-card" aria-labelledby="email-label">
+          <p id="email-label" class="email-label">Illustrative email preview <span aria-hidden="true">·</span> Coming soon</p>
+          <div class="email-head">
+            <span class="email-from"><img src="img/home/logo-navy.svg" width="22" height="22" alt="" /><span><strong>From: Hope Shield</strong><small>To: a trusted family member</small></span></span>
+          </div>
+          <p class="email-subject"><span class="visually-hidden">Subject: </span>A serious scam warning appeared on Mom's computer</p>
+          <p class="email-body">Hope Shield displayed a warning about a potentially fraudulent sign-in page. You may want to check in with Mom and see if she needs help.</p>
+          <figcaption>This is an example of a planned email, not a real event.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 4 Product proof -->
+    <!-- 5 Product demonstrations (illustrative, sample content) -->
     <section class="proof" aria-labelledby="proof-h">
       <div class="wrap">
         <hr class="rule" />
         <p class="eyebrow">See it in action</p>
-        <h2 id="proof-h">Real protection for everyday scams.</h2>
-        <p class="lead">See examples of how Hope Shield responds to potential scams.</p>
+        <h2 id="proof-h">See protection in action.</h2>
+        <p class="lead">Illustrative demonstrations using sample content, with the warning wording Hope Shield shows.</p>
         <div class="demos">
           <article class="demo">
-            <figure class="mini" aria-label="Example: an email with a Hope Shield warning">
+            <figure class="mini" aria-label="Illustrative demonstration: a sample sign-in page with a Hope Shield warning">
+              <div class="mini-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="mini-tab"></span></div>
+              <div class="mini-url"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>accountsecurity.com</div>
+              <div class="mini-body">
+                <div class="warn">
+                  <p class="warn-head"><svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5.3 3.4 9.4 8 11 4.6-1.6 8-5.7 8-11V5z" fill="#fff"/><path d="M12 7.5v6" stroke="#B42318" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="#B42318"/></svg>This page is a scam</p>
+                  <div class="warn-text">
+                    <p>It's a fake sign-in page, made to steal your password. <strong>Don't type anything here.</strong></p>
+                    <span class="warn-btn">Get me out of here</span>
+                  </div>
+                </div>
+              </div>
+            </figure>
+            <div class="demo-text">
+              <p class="demo-label">Illustrative demonstration</p>
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="6" width="24" height="18" rx="2.5"/><path d="M4 11h24"/></svg>
+              <h3>Websites</h3>
+              <p>Example of a warning when a website appears suspicious.</p>
+            </div>
+          </article>
+          <article class="demo">
+            <figure class="mini" aria-label="Illustrative demonstration: a sample email with a Hope Shield warning">
               <div class="mini-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="mini-search"></span></div>
               <div class="mini-app"><img class="gmail-logo" src="img/home/gmail-logo.svg" width="20" height="15" alt="" />Gmail</div>
               <div class="mini-body">
@@ -145,37 +190,18 @@
               </div>
             </figure>
             <div class="demo-text">
+              <p class="demo-label">Illustrative demonstration</p>
               <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="7" width="24" height="18" rx="2.5"/><path d="m4.5 8.5 11.5 9 11.5-9"/></svg>
-              <h3>This is the email.</h3>
-              <p>Warnings about suspicious messages in Gmail, with guidance before you click or reply.</p>
-            </div>
-          </article>
-          <article class="demo">
-            <figure class="mini" aria-label="Example: a fake sign-in page with a Hope Shield warning">
-              <div class="mini-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="mini-tab"></span></div>
-              <div class="mini-url"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>accountsecurity.com</div>
-              <div class="mini-body">
-                <div class="warn">
-                  <p class="warn-head"><svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5.3 3.4 9.4 8 11 4.6-1.6 8-5.7 8-11V5z" fill="#fff"/><path d="M12 7.5v6" stroke="#B42318" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="#B42318"/></svg>This page is a scam</p>
-                  <div class="warn-text">
-                    <p>It's a fake sign-in page, made to steal your password. <strong>Don't type anything here.</strong></p>
-                    <span class="warn-btn">Get me out of here</span>
-                  </div>
-                </div>
-              </div>
-            </figure>
-            <div class="demo-text">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="6" width="24" height="18" rx="2.5"/><path d="M4 11h24"/></svg>
-              <h3>This is the website.</h3>
-              <p>A clear warning when a page looks suspicious, with an easy way to leave.</p>
+              <h3>Email</h3>
+              <p>Example of a warning when an opened email shows signs of a scam.</p>
             </div>
           </article>
         </div>
-        <p class="fine">Examples use made-up scam content and the wording Hope Shield really shows. No real accounts or personal details are shown.</p>
+        <p class="fine">Sample content only. These are not real scams caught, and no real accounts or personal details are shown.</p>
       </div>
     </section>
 
-    <!-- 5 Meet Hope -->
+    <!-- 6 Meet Hope -->
     <section id="hope" class="hope" aria-labelledby="hope-h">
       <svg class="wave wave-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d="M0 70 V30 C 300 0, 620 8, 900 30 S 1280 56, 1440 22 V70Z"/>
@@ -207,26 +233,15 @@
       </svg>
     </section>
 
-    <!-- 6 Family notifications (not live yet: Coming soon) -->
-    <section class="alerts" aria-labelledby="alerts-h">
-      <div class="wrap split">
-        <figure class="email-card">
-          <div class="email-head">
-            <span class="email-from"><img src="img/home/logo-navy.svg" width="22" height="22" alt="" /><span><strong>Hope Shield</strong><small>To: a trusted family member</small></span></span>
-          </div>
-          <p class="email-subject">A serious warning on Mom's computer</p>
-          <p class="email-body">Hope Shield displayed a serious warning on Mom's computer. Consider checking in with her.</p>
-          <figcaption>Illustrative example</figcaption>
-        </figure>
-        <div class="text">
-          <p class="eyebrow">Family notifications <span class="tag">Coming soon</span></p>
-          <h2 id="alerts-h">Stay connected when it matters.</h2>
-          <p class="lead">With permission, trusted family members can receive a short alert when a serious risk is detected, so they can check in and offer support.</p>
-        </div>
+    <!-- 7 Differentiation -->
+    <section class="more" aria-labelledby="more-h">
+      <div class="wrap narrow">
+        <h2 id="more-h">More than a browser warning.</h2>
+        <p class="lead">Hope Shield adds scam-focused guidance to the security tools you already use, helping you understand suspicious websites and emails and decide what to do next. Upcoming family email alerts are designed to extend that support to trusted loved ones.</p>
       </div>
     </section>
 
-    <!-- 7 Statistic -->
+    <!-- 8 Statistic -->
     <aside class="stat" aria-label="A fact from the FBI">
       <div class="wrap stat-row">
         <p class="stat-figure">$16.6 billion</p>
@@ -236,7 +251,7 @@
       </div>
     </aside>
 
-    <!-- 8 How it works + scam examples -->
+    <!-- 9 How it works + scam types -->
     <section id="how-it-works" class="how" aria-labelledby="how-h">
       <div class="wrap">
         <p class="eyebrow">How it works</p>
@@ -264,7 +279,7 @@
       </div>
     </section>
 
-    <!-- 9 Privacy -->
+    <!-- 10 Privacy -->
     <section id="privacy" class="privacy" aria-labelledby="privacy-h">
       <div class="wrap">
         <p class="eyebrow">Private by design</p>
@@ -276,7 +291,7 @@
           </li>
           <li>
             <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12"/><path d="m10.5 16.5 3.8 3.8 7.4-8"/></svg>
-            <div><h3>Your choices matter</h3><p>Choose who you connect with, and manage your settings.</p></div>
+            <div><h3>Nothing starts without you</h3><p>Hope Shield starts checking only after you agree. Pages that look safe are never stored.</p></div>
           </li>
           <li>
             <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.5 5.5 7.5v8.2C5.5 22.6 10 27 16 28.5c6-1.5 10.5-5.9 10.5-12.8V7.5z"/><path d="M16 12v6M16 21.5h.01"/></svg>
@@ -286,17 +301,12 @@
       </div>
     </section>
 
-    <!-- 10 Mission -->
+    <!-- About -->
     <section id="about" class="mission" aria-labelledby="mission-h">
-      <div class="wrap split split-52">
-        <div class="photo">
-          <img src="img/home/family-final.webp" width="1280" height="461" alt="Three generations laugh together on a sofa: a grandfather, a grandmother, their daughter, and her young girl." loading="lazy" decoding="async" />
-        </div>
-        <div class="text">
-          <p class="eyebrow">About Hope Shield</p>
-          <h2 id="mission-h">Scams can fool anyone. That's why we built Hope Shield.</h2>
-          <p class="lead">A little extra support can make navigating the internet feel less overwhelming. Hope Shield is designed to help people recognize potential scams and make informed decisions for themselves.</p>
-        </div>
+      <div class="wrap narrow">
+        <p class="eyebrow">About Hope Shield</p>
+        <h2 id="mission-h">Scams can fool anyone. That's why we built Hope Shield.</h2>
+        <p class="lead">A little extra support can make navigating the internet feel less overwhelming. Hope Shield is designed to help people recognize potential scams and make informed decisions for themselves.</p>
       </div>
     </section>
 
@@ -310,15 +320,20 @@
           <details><summary>Is it free?</summary><p>Yes, it's currently free to use.</p></details>
           <details><summary>Can I install it for someone else?</summary><p>You can help them install it on their computer, but they should review permissions and choose their own settings.</p></details>
           <details><summary>Where does it work?</summary><p>Hope Shield works in Google Chrome on desktop computers. It doesn't work on phones or tablets.</p></details>
+          <details><summary>Are family alerts available now?</summary><p>Not yet. We are developing email alerts for trusted family members, with the user's permission.</p></details>
         </div>
         <p class="contact">Need help? Email <a href="mailto:hello@hopeshieldsecurity.com">hello@hopeshieldsecurity.com</a>.</p>
       </div>
     </section>
 
-    <!-- Closing CTA -->
+    <!-- Closing: family photo + CTA -->
     <section id="download" class="closing" aria-labelledby="closing-h">
       <div class="wrap center">
-        <h2 id="closing-h">A safer digital world starts here.</h2>
+        <div class="photo closing-photo">
+          <img src="img/home/family-final.webp" width="1280" height="461" alt="Three generations laugh together on a sofa: a grandfather, a grandmother, their daughter, and her young girl." loading="lazy" decoding="async" />
+        </div>
+        <h2 id="closing-h">A little more protection.<br /> A lot more peace of mind.</h2>
+        <p class="lead closing-lead">Help the people you love navigate the digital world with greater confidence.</p>
         <a class="btn btn-navy btn-large js-download" href="#download" aria-describedby="availability">Coming soon to Chrome</a>
         <p id="availability" class="availability">Free to use. Hope Shield is not yet available in the Chrome Web Store. The download link will appear here as soon as it is.</p>
       </div>

@@ -125,6 +125,8 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 .hero-secondary span { color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; margin-left: 6px; }
 .hero-meta { margin-top: 8px; font-size: 16px; color: #C3CEDB; }
 .hero-meta span { margin: 0 6px; }
+.hero-soon { margin-top: 18px; max-width: 44ch; font-size: 16px; line-height: 1.5; color: #C3CEDB; }
+.tag-dark { margin: 0 6px 0 0; background: rgba(255,255,255,0.10); color: var(--white); border-color: rgba(255,255,255,0.28); }
 
 /* Hero laptop: the approved photo, edges faded into the navy so there is no box */
 .hero-visual { margin-right: calc(-1 * var(--gutter)); position: relative; }
@@ -147,8 +149,8 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 .wave-hero .wave-back { fill: rgba(232,239,245,0.16); }
 .wave-hero .wave-front { fill: #EEF3F7; }
 
-/* 2 Benefits */
-.benefits { background: linear-gradient(180deg, #EEF3F7 0%, var(--soft-white) 100%); padding: 32px 0 72px; }
+/* 3 Benefits */
+.benefits { padding: 16px 0 72px; }
 .benefit-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
 .benefit-list li { text-align: center; padding: 8px 24px; }
 .benefit-list li + li { border-left: 1px solid var(--border); }
@@ -163,10 +165,14 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 .split-52 { grid-template-columns: 52fr 48fr; }
 .photo img { width: 100%; border-radius: 12px; object-fit: cover; }
 
-/* 3 Family */
-.family { padding: 24px 0 64px; }
-.family .photo img { aspect-ratio: 444 / 157; min-height: 200px; }
+/* 2 Family (right after the hero wave) */
+.family { padding: 40px 0 80px; background: linear-gradient(180deg, #EEF3F7 0%, var(--soft-white) 100%); }
+.family .photo img { aspect-ratio: 3 / 2; }
 .family h2 { font-size: 40px; }
+.family-sub { margin-top: 32px; font-size: 22px; }
+.family-sub .tag { margin-left: 8px; }
+.family .lead + .family-sub + .lead { margin-top: 10px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* 4 Product proof */
 .proof { padding: 0 0 88px; }
@@ -203,6 +209,7 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 .warn-text p { font-size: 15px; line-height: 1.4; color: #1c2622; }
 .warn-btn { display: block; margin-top: 10px; text-align: center; background: #B42318; color: #fff; font-weight: 700; font-size: 14px; padding: 8px 10px; border-radius: 6px; }
 .demo-text .icon { width: 32px; height: 32px; margin-bottom: 10px; }
+.demo-label { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); margin-bottom: 12px; }
 .demo-text h3 { font-size: 21px; }
 .demo-text p { font-size: 17px; color: var(--slate); margin-top: 8px; line-height: 1.5; }
 
@@ -233,8 +240,13 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 .hc-read svg { width: 20px; height: 20px; fill: none; stroke: #18382B; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hope-card figcaption { margin-top: 14px; font-family: var(--font); font-size: 14px; color: var(--slate); font-style: italic; }
 
-/* 6 Family notifications */
-.alerts { padding: 64px 0 72px; }
+/* 4 Family email alert example */
+.alerts { padding: 24px 0 88px; }
+.alert-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; }
+.alert-steps li { display: flex; align-items: flex-start; gap: 16px; }
+.alert-steps .num { flex: none; margin: 0; width: 36px; height: 36px; font-size: 16px; }
+.alert-steps p { color: var(--slate); padding-top: 4px; }
+.email-label { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); margin-bottom: 16px; }
 .alerts .eyebrow .tag { margin-left: 10px; }
 .email-card {
   margin: 0; justify-self: center; width: 100%; max-width: 460px;
@@ -249,7 +261,11 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 .email-body { font-size: 17px; color: var(--slate); margin-top: 8px; }
 .email-card figcaption { margin-top: 16px; font-size: 14px; color: var(--slate); font-style: italic; }
 
-/* 7 Statistic */
+/* 7 More than a browser warning */
+.more { padding: 64px 0 72px; text-align: center; }
+.more .lead { max-width: 62ch; margin-left: auto; margin-right: auto; }
+
+/* 8 Statistic */
 .stat { background: #E9EEF3; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .stat-row { display: flex; align-items: center; gap: 40px; min-height: 88px; padding-top: 20px; padding-bottom: 20px; }
 .stat-figure { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; padding-right: 40px; border-right: 1px solid #b9c4cf; }
@@ -296,7 +312,6 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 
 /* 10 Mission */
 .mission { padding: 72px 0; background: linear-gradient(180deg, var(--soft-white), #EEF3F7); }
-.mission .photo img { aspect-ratio: 480 / 173; min-height: 200px; }
 
 /* FAQ */
 .faq-section { padding: var(--section) 0 64px; }
@@ -309,7 +324,10 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 
 /* Closing */
 .closing { padding: 40px 0 var(--section); }
-.closing h2 { margin-bottom: 28px; }
+.closing-photo { max-width: 960px; margin: 0 auto 48px; }
+.closing-photo img { aspect-ratio: 480 / 173; min-height: 200px; }
+.closing h2 { max-width: 26ch; margin: 0 auto; }
+.closing-lead { max-width: 48ch; margin: 16px auto 28px; }
 .availability { margin: 18px auto 0; max-width: 40ch; color: var(--slate); font-size: 17px; }
 
 /* Footer */
@@ -362,7 +380,7 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
   .scams { grid-template-columns: 1fr 1fr; }
   .scams li:not(:nth-child(3n+1)) { border-left: 0; }
   .scams li:nth-child(even) { border-left: 1px solid var(--border); }
-  .alerts .email-card { order: 2; }
+  .family .text { order: -1; }
 }
 
 /* Mobile */
@@ -381,7 +399,8 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
   .benefit-list li + li { border-left: 0; }
   .benefit-list h3 { font-size: 18px; }
   .benefit-list p { font-size: 16px; }
-  .family, .alerts, .mission { padding: 40px 0 48px; }
+  .family, .alerts, .mission, .more { padding: 40px 0 48px; }
+  .family-sub { font-size: 20px; }
   .demo { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
   .rule { margin-bottom: 40px; }
   .stat-row { flex-direction: column; align-items: flex-start; gap: 8px; }
