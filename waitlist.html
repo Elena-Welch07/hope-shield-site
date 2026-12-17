@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- Runs waitlist.js and adds the email address to the Hope Shield waitlist (Supabase, join_waitlist). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://zzyzddsfmyijerzwulmb.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hope Shield: get an email when it's ready</title>
+  <meta name="description" content="Join the Hope Shield waitlist. We'll send you one email when Hope Shield is ready to download." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="survey.css" />
+  <script src="waitlist.js" defer></script>
+</head>
+<body class="survey-body">
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Hope Shield home">
+        <img src="img/home/logo-white.svg" width="32" height="33" alt="" />
+        <span>Hope Shield</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="survey-main">
+    <section class="card" id="card">
+      <p class="eyebrow">Waitlist</p>
+      <h1 class="intro-title">Get an email when Hope Shield is ready</h1>
+      <p class="intro-lead">Hope Shield is coming soon to Google Chrome. Leave your email and we'll send you <strong>one email</strong> with the download link when it's ready.</p>
+
+      <form id="waitlist" class="waitlist-form" novalidate>
+        <label class="field-label" for="wl-email">Your email address</label>
+        <input class="field" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="wl-error" />
+        <p class="field-error" id="wl-error" role="alert"></p>
+
+        <fieldset class="for-who">
+          <legend class="field-label">Who is it for? <span class="optional">(optional)</span></legend>
+          <div class="options options-row">
+            <label class="option"><input type="radio" name="for" value="Myself" /><span class="mark" aria-hidden="true"></span><span class="option-text">Myself</span></label>
+            <label class="option"><input type="radio" name="for" value="A parent or relative" /><span class="mark" aria-hidden="true"></span><span class="option-text">A parent or relative</span></label>
+            <label class="option"><input type="radio" name="for" value="Both" /><span class="mark" aria-hidden="true"></span><span class="option-text">Both</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Left empty by people; robots that fill in every box are ignored. -->
+        <div class="hp" aria-hidden="true"><label for="wl-website">Website</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+
+        <button class="btn btn-navy btn-large btn-start" type="submit" id="wl-submit">Email me when it's ready</button>
+      </form>
+
+      <ul class="intro-points">
+        <li><strong>Just one email.</strong> When Hope Shield is ready, we send the download link. Nothing else.</li>
+        <li><strong>Then we delete your email.</strong> We never share or sell it.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
