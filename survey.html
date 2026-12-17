@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- Runs survey.js and sends the anonymous answers to Hope Shield's database (Supabase, submit_survey). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://zzyzddsfmyijerzwulmb.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Hope Shield: a 5-minute survey about online scams</title>
+  <meta name="description" content="A short, anonymous survey from Hope Shield about online scams and older adults." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="survey.css" />
+  <script src="survey.js" defer></script>
+</head>
+<body class="survey-body">
+  <a class="skip" href="#main">Skip to the survey</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Hope Shield home">
+        <img src="img/home/logo-white.svg" width="32" height="33" alt="" />
+        <span>Hope Shield</span>
+      </a>
+      <p class="header-note">Anonymous survey · about 5 minutes</p>
+    </div>
+  </header>
+
+  <main id="main" class="survey-main">
+    <div class="progress" id="progress" hidden>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="progress-text" id="progress-text"></p>
+    </div>
+
+    <!-- The survey script fills this card. Without the script, people see this message. -->
+    <section class="card" id="card" aria-live="polite">
+      <noscript>
+        <h1 class="q-title">This survey needs JavaScript</h1>
+        <p class="q-help">Please turn on JavaScript in your browser, or open this page in another browser. Thank you!</p>
+      </noscript>
+    </section>
+  </main>
+
+  <!-- Pictures for the "Meet Hope Shield" screen, copied in by the script.
+       Same sample content as the homepage: illustrative, not a real event. -->
+  <template id="tpl-warning">
+    <div class="mini" role="img" aria-label="Example: a fake sign-in page with a red Hope Shield warning that says This page is a scam.">
+      <div class="mini-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="mini-tab"></span></div>
+      <div class="mini-url" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>accountsecurity.com</div>
+      <div class="mini-body" aria-hidden="true">
+        <div class="warn">
+          <p class="warn-head"><svg class="warn-icon" viewBox="0 0 24 24" focusable="false"><path d="M12 2 4 5v6c0 5.3 3.4 9.4 8 11 4.6-1.6 8-5.7 8-11V5z" fill="#fff"/><path d="M12 7.5v6" stroke="#B42318" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="#B42318"/></svg>This page is a scam</p>
+          <div class="warn-text">
+            <p>It's a fake sign-in page, made to steal your password. <strong>Don't type anything here.</strong></p>
+            <span class="warn-btn">Get me out of here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+  <template id="tpl-email">
+    <div class="email-card" role="img" aria-label="Example email from Hope Shield to a family member: A serious scam warning appeared on Mom's computer.">
+      <div class="email-head" aria-hidden="true">
+        <span class="email-from"><img src="img/home/logo-navy.svg" width="22" height="22" alt="" /><span><strong>From: Hope Shield</strong><small>To: a family member you choose</small></span></span>
+      </div>
+      <p class="email-subject" aria-hidden="true">A serious scam warning appeared on Mom's computer</p>
+      <p class="email-body" aria-hidden="true">Hope Shield displayed a warning about a fake sign-in page. You may want to check in with Mom and see if she needs help.</p>
+    </div>
+  </template>
+</body>
+</html>
