@@ -22,8 +22,8 @@
   // only: answers that can't be combined with others (picking one clears the rest)
   var Q = {
     S1: { section: 'About you', title: 'What is your age?', type: 'one',
-          options: ['Under 40', '40 to 59', '60 to 69', '70 to 79', '80 or older'] },
-    S2: { section: 'About you', title: 'Do you have a parent or parent-in-law who is 60 or older?', type: 'one',
+          options: ['Under 40', '40 to 49', '50 to 59', '60 to 69', '70 to 79', '80 or older'] },
+    S2: { section: 'About you', title: 'Do you have a parent or parent-in-law who is 50 or older?', type: 'one',
           options: ['Yes', 'No'] },
     S3: { section: 'About you', title: 'Which best describes you?', type: 'one',
           options: ['I’m answering about my own computer and email',
@@ -31,7 +31,7 @@
 
     // Path A: adult children
     A1: { section: 'About your parent', title: 'How old is this parent?', type: 'one',
-          options: ['60 to 69', '70 to 79', '80 to 89', '90 or older'] },
+          options: ['50 to 59', '60 to 69', '70 to 79', '80 to 89', '90 or older'] },
     A2: { section: 'About your parent', title: 'On a computer, which web browser does your parent mainly use?', type: 'one',
           options: ['Google Chrome', 'Safari (the Mac’s built-in browser)', 'Microsoft Edge', 'Something else',
                     'They only use a phone or tablet', 'They don’t go online', 'Not sure'] },
@@ -48,7 +48,7 @@
     A8: { section: 'About your parent', title: 'Could you install a browser add-on on their computer, in person or by talking them through it?', type: 'one',
           options: ['Yes, easily', 'Yes, with some effort', 'Probably not', 'No', 'Not sure'] },
 
-    // Path B: adults 60+
+    // Path B: adults 50+ (cut-off lowered from 60 to 50, Dec 17, Elena)
     B1: { section: 'About you', title: 'On a computer, which web browser do you mainly use?', type: 'one',
           options: ['Google Chrome (the red, yellow and green circle)', 'Safari (the blue compass)', 'Microsoft Edge (the blue-green wave)',
                     'Something else', 'I only use a phone or tablet', 'I don’t go online', 'Not sure'] },
@@ -103,8 +103,8 @@
   function route(a) {
     var s = ['intro', 'S1'];
     if (!a.S1) return s;
-    var under60 = a.S1 === 'Under 40' || a.S1 === '40 to 59';
-    if (under60) {
+    var under50 = a.S1 === 'Under 40' || a.S1 === '40 to 49';
+    if (under50) {
       s.push('S2');
       if (!a.S2) return s;
       if (a.S2 === 'No') { s.push('ineligible'); return s; }
@@ -352,7 +352,7 @@
   function ineligibleScreen() {
     card.appendChild(el('p', 'eyebrow', 'Thank you'));
     card.appendChild(el('h1', 'q-title', 'Thank you for stopping by!'));
-    card.appendChild(el('p', 'q-help', 'This survey is for people 60 and older, and for families with a parent 60 or older. Please press Finish.'));
+    card.appendChild(el('p', 'q-help', 'This survey is for people 50 and older, and for families with a parent 50 or older. Please press Finish.'));
     var n = nav(function () { send(true); }, 'Finish', true, prevOf('ineligible'));
     card.appendChild(n.row);
   }
