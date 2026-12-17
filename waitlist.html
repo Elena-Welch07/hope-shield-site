@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hope Shield: join the waitlist</title>
-  <meta name="description" content="Join the Hope Shield waitlist. We'll send you one email when Hope Shield is ready to download." />
+  <meta name="description" content="Join the Hope Shield waitlist. We'll email you as soon as Hope Shield is ready." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
@@ -33,10 +33,14 @@
     <section class="card" id="card">
       <p class="soon-pill soon-pill-light">Coming soon to Chrome</p>
       <h1 class="intro-title">Be one of the first to get Hope Shield</h1>
-      <p class="intro-lead">Join the waitlist and we'll send you <strong>one email</strong> with the download link the moment Hope Shield is ready.</p>
+      <p class="intro-lead">Join the waitlist and we'll send you an email as soon as Hope Shield is ready.</p>
 
       <form id="waitlist" class="waitlist-form" novalidate>
-        <label class="field-label" for="wl-email">Your email address</label>
+        <label class="field-label" for="wl-name">First name</label>
+        <input class="field" id="wl-name" name="first_name" type="text" autocomplete="given-name" required maxlength="40" aria-describedby="wl-name-error" />
+        <p class="field-error" id="wl-name-error" role="alert"></p>
+
+        <label class="field-label field-gap" for="wl-email">Email address</label>
         <input class="field" id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="wl-error" />
         <p class="field-error" id="wl-error" role="alert"></p>
 
@@ -55,10 +59,7 @@
         <button class="btn btn-navy btn-large btn-start btn-waitlist" type="submit" id="wl-submit">Join the waitlist</button>
       </form>
 
-      <ul class="intro-points">
-        <li><strong>Just one email.</strong> When Hope Shield is ready, we send the download link. Nothing else.</li>
-        <li><strong>Then we delete your email.</strong> We never share or sell it.</li>
-      </ul>
+      <p class="fine-print">We'll never share or sell your email.</p>
     </section>
   </main>
 </body>

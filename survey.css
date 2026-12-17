@@ -159,3 +159,5 @@
   .cta-box { padding: 22px 18px; }
   .cta-title { font-size: 22px; }
 }
+.field-gap { margin-top: 22px; }
+.fine-print { margin-top: 18px; font-size: 16px; color: var(--slate); text-align: center; }
