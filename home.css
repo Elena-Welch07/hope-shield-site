@@ -415,3 +415,20 @@ h2.eyebrow { font-size: 14px; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Waitlist call to action (Dec 17): "Coming soon to Chrome" label, then a big button */
+.soon-pill {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--white);
+  padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.28);
+}
+.soon-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #7BD3A8; }
+.soon-pill-light { color: var(--navy); background: var(--pale-blue); border-color: var(--border); margin: 0 auto 18px; }
+.soon-pill-light::before { background: #2F8F64; }
+.btn-waitlist { min-height: 64px; padding: 0 36px; font-size: 20px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.28); }
+.btn-waitlist:hover { transform: translateY(-1px); }
+.btn-navy.btn-waitlist { box-shadow: 0 10px 26px rgba(11,20,36,0.22); }
+.btn-arrow { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.waitlist-hint { margin-top: -4px; font-size: 16px; color: #D6DEE8; }
+.closing .soon-pill-light { display: flex; width: max-content; }
+@media (prefers-reduced-motion: reduce) { .btn-waitlist:hover { transform: none; } }

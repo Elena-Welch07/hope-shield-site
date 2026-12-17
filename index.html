@@ -30,12 +30,12 @@
         <a href="#support">Support</a>
       </nav>
       <!--
-        DOWNLOAD BUTTONS: there is no public Chrome Web Store listing yet, so every
-        download button says "Coming soon to Chrome" and goes to #download.
-        When the listing is live, change each element with class "js-download"
-        (header, hero, closing) to: <a class="btn ..." href="STORE URL">Download Now</a>
+        DOWNLOAD BUTTONS: there is no public Chrome Web Store listing yet, so the header,
+        hero and closing show "Join the waitlist" buttons (waitlist.html) and a
+        "Coming soon to Chrome" label. When the listing is live, change each element with
+        class "js-download" to: <a class="btn ..." href="STORE URL">Download Now</a>
       -->
-      <a class="btn btn-white btn-small header-cta js-download" href="#download">Coming soon to Chrome</a>
+      <a class="btn btn-white btn-small header-cta js-download" href="waitlist.html">Join the waitlist</a>
       <details class="mobile-menu">
         <summary><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
         <nav aria-label="Main (mobile)">
@@ -57,7 +57,9 @@
           <h1 id="hero-h">Protection for the people you love.</h1>
           <p class="hero-lead">You can't always be there. Hope Shield helps your loved ones recognize online scams with clear warnings and guidance when they need it most.</p>
           <div class="hero-actions">
-            <a class="btn btn-white btn-large js-download" href="#download">Coming soon to Chrome</a>
+            <p class="soon-pill">Coming soon to Chrome</p>
+            <a class="btn btn-white btn-large btn-waitlist js-download" href="waitlist.html">Join the waitlist <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p class="waitlist-hint">Be one of the first to get Hope Shield when it launches.</p>
             <a class="hero-secondary" href="#install-help">Installing for a loved one? <span>Learn how</span></a>
           </div>
           <p class="hero-meta">Coming soon <span aria-hidden="true">·</span> Built for Google Chrome</p>
@@ -334,8 +336,9 @@
         </div>
         <h2 id="closing-h">A little more protection.<br /> A lot more peace of mind.</h2>
         <p class="lead closing-lead">Help the people you love navigate the digital world with greater confidence.</p>
-        <a class="btn btn-navy btn-large js-download" href="#download" aria-describedby="availability">Coming soon to Chrome</a>
-        <p id="availability" class="availability">Coming soon. Hope Shield is not yet available in the Chrome Web Store. The download link will appear here as soon as it is. <a href="waitlist.html">Get an email when it's ready</a>.</p>
+        <p class="soon-pill soon-pill-light">Coming soon to Chrome</p>
+        <a class="btn btn-navy btn-large btn-waitlist js-download" href="waitlist.html" aria-describedby="availability">Join the waitlist <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p id="availability" class="availability">Be one of the first to get Hope Shield. We'll send you one email with the download link the moment it's ready.</p>
       </div>
     </section>
   </main>

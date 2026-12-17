@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://zzyzddsfmyijerzwulmb.supabase.co; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hope Shield: get an email when it's ready</title>
+  <title>Hope Shield: join the waitlist</title>
   <meta name="description" content="Join the Hope Shield waitlist. We'll send you one email when Hope Shield is ready to download." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
@@ -31,9 +31,9 @@
 
   <main id="main" class="survey-main">
     <section class="card" id="card">
-      <p class="eyebrow">Waitlist</p>
-      <h1 class="intro-title">Get an email when Hope Shield is ready</h1>
-      <p class="intro-lead">Hope Shield is coming soon to Google Chrome. Leave your email and we'll send you <strong>one email</strong> with the download link when it's ready.</p>
+      <p class="soon-pill soon-pill-light">Coming soon to Chrome</p>
+      <h1 class="intro-title">Be one of the first to get Hope Shield</h1>
+      <p class="intro-lead">Join the waitlist and we'll send you <strong>one email</strong> with the download link the moment Hope Shield is ready.</p>
 
       <form id="waitlist" class="waitlist-form" novalidate>
         <label class="field-label" for="wl-email">Your email address</label>
@@ -52,7 +52,7 @@
         <!-- Left empty by people; robots that fill in every box are ignored. -->
         <div class="hp" aria-hidden="true"><label for="wl-website">Website</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
 
-        <button class="btn btn-navy btn-large btn-start" type="submit" id="wl-submit">Email me when it's ready</button>
+        <button class="btn btn-navy btn-large btn-start btn-waitlist" type="submit" id="wl-submit">Join the waitlist</button>
       </form>
 
       <ul class="intro-points">
